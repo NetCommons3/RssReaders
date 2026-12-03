@@ -206,8 +206,10 @@ class RssReaderItem extends RssReadersAppModel {
 		}
 		$data = array();
 		foreach ($items as $item) {
-
-			$date = new DateTime(Hash::get($item, $dateKey, 'now'));
+			$strDate = Hash::get($item, $dateKey, 'now');
+			$strDate = preg_replace('/\.\d+/', '', $strDate);
+			
+			$date = new DateTime($strDate);
 			$date->setTimezone(new DateTimeZone('UTC'));
 
 			$summary = Hash::get($item, $summaryKey, '');
